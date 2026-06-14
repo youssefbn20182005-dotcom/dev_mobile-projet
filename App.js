@@ -1,20 +1,33 @@
+import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, StyleSheet } from 'react-native';
+import PublishFormScreen from './src/screens/PublishFormScreen';
+import SuccessScreen from './src/screens/SuccessScreen';
+import { COLORS } from './src/constants';
 
 export default function App() {
+  // Annonce publiée : null = formulaire affiché, sinon écran de succès.
+  const [publishedAnnonce, setPublishedAnnonce] = useState(null);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar style="dark" />
+      {publishedAnnonce ? (
+        <SuccessScreen
+          annonce={publishedAnnonce}
+          onNewAnnonce={() => setPublishedAnnonce(null)}
+        />
+      ) : (
+        <PublishFormScreen onPublished={setPublishedAnnonce} />
+      )}
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: COLORS.background,
+    paddingTop: 24,
   },
 });

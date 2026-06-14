@@ -3,6 +3,15 @@
     "name": "annonce-app",
     "slug": "annonce-app",
     "version": "1.0.0",
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "L'application accède à vos photos pour illustrer votre annonce.",
+          "cameraPermission": "L'application utilise la caméra pour photographier votre produit."
+        }
+      ]
+    ],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
